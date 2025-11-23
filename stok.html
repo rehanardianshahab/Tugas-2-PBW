@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stok Bahan Ajar</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>📚 Stok Bahan Ajar</h1>
+      <h3>Universitas Terbuka</h3>
+    </header>
+
+    <main>
+      <a href="index.html" class="menu">🏠 Home</a>
+      <a href="tracking.html" class="menu">📦 Tracking DO</a>
+    </main>
+
+    <div id="appStok">
+      <input id="inputStok" type="text" v-model="keyword" placeholder="Cari berdasarkan kode atau judul..." />
+
+      <select v-model="filterKategori">
+        <option value="">Semua Kategori</option>
+        <option v-for="kategori in kategoriList" :key="kategori">{{ kategori }}</option>
+      </select>
+
+      <select v-model="filterUpbjj">
+        <option value="">Semua UPBJJ</option>
+        <option v-for="u in upbjjList" :key="u">{{ u }}</option>
+      </select>
+
+      <p v-if="keyword || filterKategori || filterUpbjj">
+        Menampilkan hasil untuk:
+        <b>{{ keyword || '-' }}</b> |
+        Kategori: <b>{{ filterKategori || 'Semua' }}</b> |
+        UPBJJ: <b>{{ filterUpbjj || 'Semua' }}</b>
+      </p>
+
+      <div class="container">
+        <table border="1" cellpadding="8" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Judul</th>
+              <th>Kategori</th>
+              <th>UPBJJ</th>
+              <th>Lokasi Rak</th>
+              <th>Harga (Rp)</th>
+              <th>Qty</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-if="filteredStok.length === 0">
+              <td colspan="8" style="text-align:center;">Tidak ada data ditemukan</td>
+            </tr>
+  
+            <tr
+              v-for="(item, index) in filteredStok"
+              :key="index"
+              :style="{ backgroundColor: item.qty < item.safety ? 'rgba(100, 150, 250, 0.1)' : 'white' }"
+            >
+              <td>{{ item.kode }}</td>
+              <td>{{ item.judul }}</td>
+              <td>{{ item.kategori }}</td>
+              <td>{{ item.upbjj }}</td>
+              <td>{{ item.lokasiRak }}</td>
+              <td>{{ item.harga.toLocaleString('id-ID') }}</td>
+              <td>{{ item.qty }}</td>
+              <td v-html="item.catatanHTML"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Total Jenis Bahan Ajar: <b>{{ totalJenis }}</b> <br />
+        Total Stok Keseluruhan: <b>{{ totalQty }}</b>
+      </p>
+
+    </div>
+    <footer>
+      <p>© 2025 Rehan Ardian — Vue.js Praktik UT</p>
+    </footer>
+
+    <script src="./js/dataBahanAjar.js"></script>
+
+    <script src="./js/stok-app.js"></script>
+  </body>
+</html>

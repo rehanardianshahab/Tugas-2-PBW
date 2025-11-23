@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracking DO (Distribusi Bahan Ajar)</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <header>
+        <h1>📦 Tracking DO (Distribusi Bahan Ajar)</h1>
+        <h3>Universitas Terbuka</h3>
+    </header>
+
+    <main>
+        <a href="index.html" class="menu">🏠 Home</a>
+        <a href="stok.html" class="menu">📚 Stok Bahan Ajar</a>
+    </main>
+  
+    <div id="appTracking">
+      <!-- Input nomor DO -->
+      <label for="doInput">Masukkan Nomor DO:</label>
+      <input
+        id="doInput"
+        type="text"
+        v-model="doNumber"
+        placeholder="Contoh: DO2025-0001"
+      />
+
+      <button @click="cariDO">Cari</button>
+
+      <div v-if="dataDO" class="container">
+        <p style="color:green;">✅ Nomor DO ditemukan.</p>
+        <h3>Detail Pengiriman</h3>
+        <table border="1" cellpadding="8" cellspacing="0">
+          <tr>
+            <th>No. DO</th>
+            <td data-label="Kode">{{ doNumber }}</td>
+          </tr>
+          <tr>
+            <th>Nama Mahasiswa</th>
+            <td data-label="Nama Mahasiswa">{{ dataDO.nama }}</td>
+          </tr>
+          <tr>
+            <th>NIM</th>
+            <td data-label="NIM">{{ dataDO.nim }}</td>
+          </tr>
+          <tr>
+            <th>Status</th>
+            <td data-label="Status">{{ dataDO.status }}</td>
+          </tr>
+          <tr>
+            <th>Ekspedisi</th>
+            <td data-label="Ekspedisi">{{ dataDO.ekspedisi }}</td>
+          </tr>
+          <tr>
+            <th>Tanggal Kirim</th>
+            <td data-label="Tanggal Kirim">{{ dataDO.tanggalKirim }}</td>
+          </tr>
+          <tr>
+            <th>Paket</th>
+            <td data-label="Paket">{{ namaPaket(dataDO.paket) }}</td>
+          </tr>
+          <tr>
+            <th>Total (Rp)</th>
+            <td data-label="Total">{{ dataDO.total.toLocaleString('id-ID') }}</td>
+          </tr>
+        </table>
+
+        <h3>Riwayat Perjalanan</h3>
+        <table border="1" cellpadding="8" cellspacing="0">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(log, index) in dataDO.perjalanan" :key="index">
+              <td data-label="Waktu">{{ log.waktu }}</td>
+              <td data-label="Keterangan">{{ log.keterangan }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div v-else-if="searched">
+        <p style="color:red;">❌ Nomor DO tidak ditemukan. Silakan periksa kembali.</p>
+      </div>
+    </div>
+    <footer>
+        <p>© 2025 Rehan Ardian — Vue.js Praktik UT</p>
+    </footer>
+    
+    <script src="./js/dataBahanAjar.js"></script>
+
+    <script src="./js/tracking-app.js"></script>
+  </body>
+</html>
